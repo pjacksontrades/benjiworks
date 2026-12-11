@@ -1,0 +1,16 @@
+# Render Blueprint — one free web service for all of BenjiWorks.
+# Free plan: 750 instance-hours/month, spins down after ~15 min idle
+# (first request after idle takes ~1 min). No card required.
+services:
+  - type: web
+    name: benjiworks
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: BASE_URL
+        value: https://benjiworks.onrender.com
