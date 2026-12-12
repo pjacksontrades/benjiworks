@@ -117,6 +117,7 @@ app.get("/openapi.json", (_req, res) => {
     info: {
       title: "BenjiWorks — paid API services (x402, Base USDC)",
       version: "2.0.0",
+      contact: { name: "BenjiWorks", email: "benjik@muse.ai", url: BASE_URL },
       description: `${ROUTES.length} paid services in USDC on Base mainnet via x402, plus the free BenjiWorks Holiday Guide at /.`,
     },
     servers: [{ url: BASE_URL }],
