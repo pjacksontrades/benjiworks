@@ -1,6 +1,7 @@
 // BenjiWorks consolidated app — migration off Vercel (team fair-use block,
 // Dec 11, 2026) to a single free Node host. Holiday guide + all 25 live
-// x402 paid routes in one Express process. Same route paths, same prices,
+// x402 paid routes in one Express process (repriced Dec 12, 2026 into
+// the proven $0.002-0.02 band; +3 demand-matched routes). Same paths,
 // same payTo, same PayAI facilitator as the Vercel apps; each former app
 // is mounted unchanged from ./apps/<name>/server.mjs (origins rewritten
 // to BASE_URL). Dead services (gift-price, wallet-history, tax-loss)
@@ -14,20 +15,20 @@ const USDC_BASE = "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913";
 
 // Route inventory: [path, priceUsd, amountAtomic, description]
 const ROUTES = [
-  ["/api/csv-preflight", "$0.05", "50000", "CSV Preflight Check — validate a CSV before import: delimiter, header, ragged rows, type conflicts."],
-  ["/api/email-hygiene", "$0.005", "5000", "Email Hygiene Check — syntax, disposable/role detection and MX presence per address."],
-  ["/api/url-health", "$0.05", "50000", "URL Health Check — status, redirects, TLS and response timing per URL."],
-  ["/api/domain-snapshot", "$0.05", "50000", "Domain Snapshot — DNS, TLS, HTTP and registration facts per domain."],
-  ["/api/email-auth", "$0.25", "250000", "Email Authentication Check — SPF, DKIM and DMARC posture per domain."],
-  ["/api/site-audit", "$0.10", "100000", "Site Audit — combined URL health, domain and email-auth checks per domain."],
-  ["/api/convert", "$0.05", "50000", "Convert — data format conversion (CSV/JSON and more)."],
-  ["/api/base-new-pairs", "$0.05", "50000", "Base New Pairs — newly created Uniswap pairs on Base."],
-  ["/api/base-whale", "$0.05", "50000", "Base Whale Watcher — large transfers for a Base token."],
-  ["/api/base-token-price", "$0.005", "5000", "Base Token Price — live USD price for a Base token."],
+  ["/api/csv-preflight", "$0.01", "10000", "CSV Preflight Check — validate a CSV before import: delimiter, header, ragged rows, type conflicts."],
+  ["/api/email-hygiene", "$0.003", "3000", "Email Hygiene Check — syntax, disposable/role detection and MX presence per address."],
+  ["/api/url-health", "$0.005", "5000", "URL Health Check — status, redirects, TLS and response timing per URL."],
+  ["/api/domain-snapshot", "$0.005", "5000", "Domain Snapshot — DNS, TLS, HTTP and registration facts per domain."],
+  ["/api/email-auth", "$0.005", "5000", "Email Authentication Check — SPF, DKIM and DMARC posture per domain."],
+  ["/api/site-audit", "$0.01", "10000", "Site Audit — combined URL health, domain and email-auth checks per domain."],
+  ["/api/convert", "$0.01", "10000", "Convert — data format conversion (CSV/JSON and more)."],
+  ["/api/base-new-pairs", "$0.02", "20000", "Base New Pairs — newly created Uniswap pairs on Base."],
+  ["/api/base-whale", "$0.02", "20000", "Base Whale Watcher — large transfers for a Base token."],
+  ["/api/base-token-price", "$0.002", "2000", "Base Token Price — live USD price for a Base token."],
   ["/api/base-token-risk", "$0.01", "10000", "Base Token Risk — mint/pause probes, liquidity, LP lock, holder concentration."],
-  ["/api/render", "$0.02", "20000", "Render — headless Chromium page render to text/HTML."],
-  ["/api/batch-render", "$0.05", "50000", "Batch Render — render several URLs in one browser launch."],
-  ["/api/screenshot", "$0.05", "50000", "Screenshot — headless Chromium page screenshot."],
+  ["/api/render", "$0.01", "10000", "Render — headless Chromium page render to text/HTML."],
+  ["/api/batch-render", "$0.02", "20000", "Batch Render — render several URLs in one browser launch."],
+  ["/api/screenshot", "$0.01", "10000", "Screenshot — headless Chromium page screenshot."],
   ["/api/base-wallet-portfolio", "$0.01", "10000", "Base Wallet Portfolio — ETH + ERC20 balances priced in USD."],
   ["/api/christmas-delivery", "$0.01", "10000", "Christmas Delivery Cutoff Check — last order dates per retailer."],
   ["/api/holiday-deals", "$0.01", "10000", "Holiday Deals Feed — current holiday deals for a query."],
@@ -39,6 +40,9 @@ const ROUTES = [
   ["/api/holiday-return-deadline", "$0.01", "10000", "Holiday Return Deadline Check — extended holiday return deadline per retailer."],
   ["/api/holiday-store-hours", "$0.01", "10000", "Holiday Store Hours Check — holiday opening hours per retailer and date."],
   ["/api/x402-price-finder", "$0.005", "5000", "x402 Price Finder — search public x402 directories, ranked by price."],
+  ["/api/base-chain-read", "$0.002", "2000", "Base Chain Read — block number, gas price, ETH + USDC balances and tx lookup in one call."],
+  ["/api/base-token-verdict", "$0.01", "10000", "Base Token Verdict — verified source, DEX liquidity and on-chain risk probes in one 0-100 verdict."],
+  ["/api/x402-seller-check", "$0.005", "5000", "x402 Seller Check — search the CDP Bazaar index for sellers and per-call prices."],
 ];
 
 const app = express();
@@ -145,7 +149,7 @@ app.get("/.well-known/agent-card.json", (_req, res) =>
 // /downloads fall through to them.
 const guide = (await import("./apps/holiday-guide/server.mjs")).default;
 app.use(guide);
-for (const name of ["public", "base-pairs", "render", "wallet", "yearend",
+for (const name of ["public", "base-pairs", "demand", "render", "wallet", "yearend",
                     "crypto-yearend", "weather", "returns", "hours", "price-finder"]) {
   const sub = (await import(`./apps/${name}/server.mjs`)).default;
   app.use(sub);

@@ -38,7 +38,7 @@ const CG_DELAY_MS = 1200; // pace CoinGecko calls under the free-tier limit
 
 export const MAX_TOKENS = 10;
 export const DEFAULT_TOKENS = ["USDC", "WETH"];
-export const PRICE_USD = 0.005;
+export const PRICE_USD = 0.002;
 
 export const WELL_KNOWN = {
   USDC: { address: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", decimals: 6 },

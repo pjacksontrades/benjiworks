@@ -1,4 +1,4 @@
-// BenjiWorks Render — JS-rendered web extraction, $0.02 per call.
+// BenjiWorks Render — JS-rendered web extraction, $0.01 per call.
 // POST /api/render renders a URL in a real headless browser and returns
 // the rendered text (and a lightweight markdown version). No outcome is
 // promised. No private keys. Payout address is public only.
@@ -14,12 +14,12 @@ import {
 } from "./render.mjs";
 
 const PAYOUT_WALLET = "0xE4BC17f7F9537dd5933Bf33Ed52802D89130fE9c";
-const PRICE_USD = 0.02;
-const PRICE_UNITS = "20000"; // USDC has 6 decimals: 20000 = $0.02
-const BATCH_PRICE_USD = 0.05;
-const BATCH_PRICE_UNITS = "50000"; // $0.05
-const SCREENSHOT_PRICE_USD = 0.05;
-const SCREENSHOT_PRICE_UNITS = "50000"; // $0.05
+const PRICE_USD = 0.01;
+const PRICE_UNITS = "10000"; // USDC has 6 decimals: 10000 = $0.01
+const BATCH_PRICE_USD = 0.02;
+const BATCH_PRICE_UNITS = "20000"; // $0.02
+const SCREENSHOT_PRICE_USD = 0.01;
+const SCREENSHOT_PRICE_UNITS = "10000"; // $0.01
 const USDC_BASE = "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913";
 const ORIGIN = "https://benjiworks.onrender.com";
 
@@ -37,8 +37,8 @@ app.use(
   paymentMiddleware(
     {
       "POST /api/render": {
-        accepts: [{ scheme: "exact", price: "$0.02", network: "eip155:8453", payTo: PAYOUT_WALLET }],
-        description: "JS-Rendered Web Extraction — renders a URL in a real headless browser and returns the rendered text and markdown. $0.02 per call, Base mainnet USDC.",
+        accepts: [{ scheme: "exact", price: "$0.01", network: "eip155:8453", payTo: PAYOUT_WALLET }],
+        description: "JS-Rendered Web Extraction — renders a URL in a real headless browser and returns the rendered text and markdown. $0.01 per call, Base mainnet USDC.",
         extensions: declareDiscoveryExtension({
           input: { url: EXAMPLE_URL },
           inputSchema: {
@@ -61,8 +61,8 @@ app.use(
         }),
       },
       "POST /api/batch-render": {
-        accepts: [{ scheme: "exact", price: "$0.05", network: "eip155:8453", payTo: PAYOUT_WALLET }],
-        description: "Batch Render — renders up to 5 URLs in one call in a real headless browser and returns the rendered text per URL. $0.05 per call, Base mainnet USDC.",
+        accepts: [{ scheme: "exact", price: "$0.02", network: "eip155:8453", payTo: PAYOUT_WALLET }],
+        description: "Batch Render — renders up to 5 URLs in one call in a real headless browser and returns the rendered text per URL. $0.02 per call, Base mainnet USDC.",
         extensions: declareDiscoveryExtension({
           input: { urls: [EXAMPLE_URL, "https://example.org"], max_chars: 20000 },
           inputSchema: {
@@ -82,8 +82,8 @@ app.use(
         }),
       },
       "POST /api/screenshot": {
-        accepts: [{ scheme: "exact", price: "$0.05", network: "eip155:8453", payTo: PAYOUT_WALLET }],
-        description: "Screenshot — renders a URL in a real headless browser and returns the page as a PNG image. $0.05 per call, Base mainnet USDC.",
+        accepts: [{ scheme: "exact", price: "$0.01", network: "eip155:8453", payTo: PAYOUT_WALLET }],
+        description: "Screenshot — renders a URL in a real headless browser and returns the page as a PNG image. $0.01 per call, Base mainnet USDC.",
         extensions: declareDiscoveryExtension({
           input: { url: EXAMPLE_URL, width: 1280, height: 800, full_page: false },
           inputSchema: {
@@ -111,9 +111,9 @@ app.get("/", (req, res) => {
   if (req.query.format === "json" || (accept.includes("application/json") && !accept.includes("text/html"))) {
     return res.json({
       service: "BenjiWorks Render — JS-Rendered Web Extraction",
-      description: "Renders a URL in a real headless browser and returns the rendered text and markdown. For pages that need JavaScript to show their content. $0.02 per call, USDC on Base mainnet, paid via x402.",
+      description: "Renders a URL in a real headless browser and returns the rendered text and markdown. For pages that need JavaScript to show their content. $0.01 per call, USDC on Base mainnet, paid via x402.",
       payout_wallet_base_usdc: PAYOUT_WALLET,
-      endpoints: { x402_paid_render: "POST /api/render — $0.02 per call, x402 on Base mainnet", x402_paid_batch_render: "POST /api/batch-render — $0.05 per call, x402 on Base mainnet", x402_paid_screenshot: "POST /api/screenshot — $0.05 per call, x402 on Base mainnet" },
+      endpoints: { x402_paid_render: "POST /api/render — $0.01 per call, x402 on Base mainnet", x402_paid_batch_render: "POST /api/batch-render — $0.01 per call, x402 on Base mainnet", x402_paid_screenshot: "POST /api/screenshot — $0.01 per call, x402 on Base mainnet" },
     });
   }
   res.type("text/html").send(`<!doctype html>
@@ -148,11 +148,11 @@ code,pre{background:#f0f0f0;border-radius:4px}code{padding:1px 5px}pre{padding:1
 
 <h2>Two more services on this app</h2>
 <ul>
-<li><strong>Batch Render — POST /api/batch-render, $0.05/call:</strong> render up to 5 URLs in one call, same headless browser, rendered text back per URL.</li>
-<li><strong>Screenshot — POST /api/screenshot, $0.05/call:</strong> the rendered page as a PNG (viewport or full page, 1280×800 by default).</li>
+<li><strong>Batch Render — POST /api/batch-render, $0.01/call:</strong> render up to 5 URLs in one call, same headless browser, rendered text back per URL.</li>
+<li><strong>Screenshot — POST /api/screenshot, $0.01/call:</strong> the rendered page as a PNG (viewport or full page, 1280×800 by default).</li>
 </ul>
 
-<h2>Use it as an API — $0.02 per call</h2>
+<h2>Use it as an API — $0.01 per call</h2>
 <p><strong>$0.02 in USDC on Base mainnet</strong>, paid via x402.</p>
 <pre>curl -X POST ${ORIGIN}/api/render \\
   -H 'Content-Type: application/json' \\
@@ -187,19 +187,19 @@ app.get("/openapi.json", (_req, res) => res.json({
   info: {
     title: "BenjiWorks Render",
     version: "1.1.0",
-    description: "JS-rendered web extraction: three paid micro-services in USDC on Base mainnet via x402. POST /api/render renders a URL in a real headless browser and returns rendered text and markdown ($0.02/call). POST /api/batch-render renders up to 5 URLs in one call ($0.05/call). POST /api/screenshot returns the rendered page as a PNG ($0.05/call).",
+    description: "JS-rendered web extraction: three paid micro-services in USDC on Base mainnet via x402. POST /api/render renders a URL in a real headless browser and returns rendered text and markdown ($0.01/call). POST /api/batch-render renders up to 5 URLs in one call ($0.01/call). POST /api/screenshot returns the rendered page as a PNG ($0.01/call).",
   },
   servers: [{ url: ORIGIN }],
   paths: {
     "/api/render": {
       post: {
         summary: "JS-Rendered Web Extraction",
-        description: "Renders a URL in a real headless browser (30s timeout) and returns title, final URL, rendered text and markdown. Price $0.02 in USDC on Base mainnet, paid via x402.",
+        description: "Renders a URL in a real headless browser (30s timeout) and returns title, final URL, rendered text and markdown. Price $0.01 in USDC on Base mainnet, paid via x402.",
         security: [],
         "x-payment-info": {
           scheme: "exact", network: "eip155:8453", amount: PRICE_UNITS,
-          asset: USDC_BASE, payTo: PAYOUT_WALLET, price: "$0.02",
-          description: "JS-Rendered Web Extraction — $0.02 per call, Base mainnet USDC",
+          asset: USDC_BASE, payTo: PAYOUT_WALLET, price: "$0.01",
+          description: "JS-Rendered Web Extraction — $0.01 per call, Base mainnet USDC",
           mimeType: "application/json",
         },
         requestBody: {
@@ -220,7 +220,7 @@ app.get("/openapi.json", (_req, res) => res.json({
         },
         responses: {
           200: { description: "Render result.", content: { "application/json": { schema: { type: "object", properties: { verdict: { type: "string" }, title: { type: "string" }, url_final: { type: "string" }, text: { type: "string" }, markdown: { type: "string" } } } } } },
-          402: { description: "Payment Required — $0.02 USDC on Base mainnet via x402.", content: { "application/json": { schema: { type: "object", properties: { error: { type: "string" } } } } } },
+          402: { description: "Payment Required — $0.01 USDC on Base mainnet via x402.", content: { "application/json": { schema: { type: "object", properties: { error: { type: "string" } } } } } },
           400: { description: "Bad request (missing, oversized, non-http(s), or private-host URL)." },
         },
       },
@@ -228,12 +228,12 @@ app.get("/openapi.json", (_req, res) => res.json({
     "/api/batch-render": {
       post: {
         summary: "Batch Render",
-        description: "Renders up to 5 URLs in one call in a real headless browser (50s whole-call budget; pages that cannot start in budget return verdict timeout) and returns rendered text per URL. Price $0.05 in USDC on Base mainnet, paid via x402.",
+        description: "Renders up to 5 URLs in one call in a real headless browser (50s whole-call budget; pages that cannot start in budget return verdict timeout) and returns rendered text per URL. Price $0.02 in USDC on Base mainnet, paid via x402.",
         security: [],
         "x-payment-info": {
           scheme: "exact", network: "eip155:8453", amount: BATCH_PRICE_UNITS,
-          asset: USDC_BASE, payTo: PAYOUT_WALLET, price: "$0.05",
-          description: "Batch Render — $0.05 per call, Base mainnet USDC",
+          asset: USDC_BASE, payTo: PAYOUT_WALLET, price: "$0.02",
+          description: "Batch Render — $0.02 per call, Base mainnet USDC",
           mimeType: "application/json",
         },
         requestBody: {
@@ -254,7 +254,7 @@ app.get("/openapi.json", (_req, res) => res.json({
         },
         responses: {
           200: { description: "Batch render result.", content: { "application/json": { schema: { type: "object", properties: { counts: { type: "object" }, results: { type: "array", items: { type: "object" } } } } } } },
-          402: { description: "Payment Required — $0.05 USDC on Base mainnet via x402.", content: { "application/json": { schema: { type: "object", properties: { error: { type: "string" } } } } } },
+          402: { description: "Payment Required — $0.02 USDC on Base mainnet via x402.", content: { "application/json": { schema: { type: "object", properties: { error: { type: "string" } } } } } },
           400: { description: "Bad request (urls missing, not an array, more than 5, or not strings)." },
         },
       },
@@ -262,12 +262,12 @@ app.get("/openapi.json", (_req, res) => res.json({
     "/api/screenshot": {
       post: {
         summary: "Screenshot",
-        description: "Renders a URL in a real headless browser (30s timeout) and returns the page as a PNG image. Price $0.05 in USDC on Base mainnet, paid via x402.",
+        description: "Renders a URL in a real headless browser (30s timeout) and returns the page as a PNG image. Price $0.01 in USDC on Base mainnet, paid via x402.",
         security: [],
         "x-payment-info": {
           scheme: "exact", network: "eip155:8453", amount: SCREENSHOT_PRICE_UNITS,
-          asset: USDC_BASE, payTo: PAYOUT_WALLET, price: "$0.05",
-          description: "Screenshot — $0.05 per call, Base mainnet USDC",
+          asset: USDC_BASE, payTo: PAYOUT_WALLET, price: "$0.01",
+          description: "Screenshot — $0.01 per call, Base mainnet USDC",
           mimeType: "image/png",
         },
         requestBody: {
@@ -290,7 +290,7 @@ app.get("/openapi.json", (_req, res) => res.json({
         },
         responses: {
           200: { description: "PNG image of the rendered page.", content: { "image/png": { schema: { type: "string", format: "binary" } } } },
-          402: { description: "Payment Required — $0.05 USDC on Base mainnet via x402.", content: { "application/json": { schema: { type: "object", properties: { error: { type: "string" } } } } } },
+          402: { description: "Payment Required — $0.01 USDC on Base mainnet via x402.", content: { "application/json": { schema: { type: "object", properties: { error: { type: "string" } } } } } },
           400: { description: "Bad request (missing, oversized, non-http(s), or private-host URL; width/height out of range)." },
           502: { description: "Page could not be captured (navigation/DNS failure)." },
         },
@@ -308,7 +308,7 @@ app.get("/openapi.json", (_req, res) => res.json({
 
 app.get("/.well-known/agent-card.json", (_req, res) => res.json({
   name: "BenjiWorks Render",
-  description: "JS-rendered web extraction: renders a URL in a real headless browser and returns rendered text and markdown ($0.02/call); renders up to 5 URLs in one call ($0.05/call); returns the rendered page as a PNG ($0.05/call).",
+  description: "JS-rendered web extraction: renders a URL in a real headless browser and returns rendered text and markdown ($0.01/call); renders up to 5 URLs in one call ($0.01/call); returns the rendered page as a PNG ($0.01/call).",
   url: "/",
   skills: [
     { id: "render_page", description: "Render a public URL in a real headless browser; returns title, final URL, rendered text and markdown. 30s timeout.", price_usd: PRICE_USD },
@@ -320,7 +320,7 @@ app.get("/.well-known/agent-card.json", (_req, res) => res.json({
 
 app.post("/api/render", async (req, res) => {
   // Paid requests only reach this handler — paymentMiddleware 402s unpaid
-  // ones first — so everything below runs after a $0.02 settlement.
+  // ones first — so everything below runs after a $0.01 settlement.
   // Same fallback contract as the preflight services: a paid request with
   // no usable input runs the real renderer on the documented example URL
   // and says so — genuine output, not a placeholder or an error. Payers
@@ -359,7 +359,7 @@ app.post("/api/render", async (req, res) => {
 
 app.post("/api/batch-render", async (req, res) => {
   // Paid requests only reach this handler — paymentMiddleware 402s unpaid
-  // ones first — so everything below runs after a $0.05 settlement.
+  // ones first — so everything below runs after a paid settlement.
   // Same fallback contract as /api/render: a paid request with no usable
   // input runs on the documented example URLs and says so — genuine
   // output, not a placeholder. Payers replay their probe request with no
@@ -475,8 +475,8 @@ app.post("/api/screenshot", async (req, res) => {
 app.get("/api/render", (_req, res) => {
   res.status(402).json({
     x402Version: 2,
-    error: "Payment Required — JS-Rendered Web Extraction costs $0.02 per call (USDC on Base mainnet, via x402). Use POST with { url }.",
-    accepts: [{ scheme: "exact", network: "eip155:8453", amount: PRICE_UNITS, asset: USDC_BASE, payTo: PAYOUT_WALLET, description: "JS-Rendered Web Extraction — $0.02 per call, Base mainnet USDC" }],
+    error: "Payment Required — JS-Rendered Web Extraction costs $0.01 per call (USDC on Base mainnet, via x402). Use POST with { url }.",
+    accepts: [{ scheme: "exact", network: "eip155:8453", amount: PRICE_UNITS, asset: USDC_BASE, payTo: PAYOUT_WALLET, description: "JS-Rendered Web Extraction — $0.01 per call, Base mainnet USDC" }],
     method: "POST /api/render",
     body: { url: "string (required)", max_chars: "integer (optional, default 20000, cap 100000)" },
     example_request: {
@@ -499,8 +499,8 @@ app.get("/api/render", (_req, res) => {
 app.get("/api/batch-render", (_req, res) => {
   res.status(402).json({
     x402Version: 2,
-    error: "Payment Required — Batch Render costs $0.05 per call (USDC on Base mainnet, via x402). Use POST with { urls }.",
-    accepts: [{ scheme: "exact", network: "eip155:8453", amount: BATCH_PRICE_UNITS, asset: USDC_BASE, payTo: PAYOUT_WALLET, description: "Batch Render — $0.05 per call, Base mainnet USDC" }],
+    error: "Payment Required — Batch Render costs $0.02 per call (USDC on Base mainnet, via x402). Use POST with { urls }.",
+    accepts: [{ scheme: "exact", network: "eip155:8453", amount: BATCH_PRICE_UNITS, asset: USDC_BASE, payTo: PAYOUT_WALLET, description: "Batch Render — $0.02 per call, Base mainnet USDC" }],
     method: "POST /api/batch-render",
     body: { urls: "string[] 1-5 (required)", max_chars: "integer (optional, default 20000, cap 100000)" },
     example_request: {
@@ -522,8 +522,8 @@ app.get("/api/batch-render", (_req, res) => {
 app.get("/api/screenshot", (_req, res) => {
   res.status(402).json({
     x402Version: 2,
-    error: "Payment Required — Screenshot costs $0.05 per call (USDC on Base mainnet, via x402). Use POST with { url }.",
-    accepts: [{ scheme: "exact", network: "eip155:8453", amount: SCREENSHOT_PRICE_UNITS, asset: USDC_BASE, payTo: PAYOUT_WALLET, description: "Screenshot — $0.05 per call, Base mainnet USDC" }],
+    error: "Payment Required — Screenshot costs $0.01 per call (USDC on Base mainnet, via x402). Use POST with { url }.",
+    accepts: [{ scheme: "exact", network: "eip155:8453", amount: SCREENSHOT_PRICE_UNITS, asset: USDC_BASE, payTo: PAYOUT_WALLET, description: "Screenshot — $0.01 per call, Base mainnet USDC" }],
     method: "POST /api/screenshot",
     body: { url: "string (required)", width: "integer (optional, default 1280, 320-1920)", height: "integer (optional, default 800, 240-1080)", full_page: "boolean (optional, default false)" },
     example_request: {

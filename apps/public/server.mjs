@@ -263,12 +263,12 @@ app.use(
   paymentMiddleware(
     {
       "POST /api/csv-preflight": {
-        accepts: [{ scheme: "exact", price: "$0.05", network: "eip155:8453", payTo: PAYOUT_WALLET, extra: { name: "USD Coin", version: "2" } }],
+        accepts: [{ scheme: "exact", price: "$0.01", network: "eip155:8453", payTo: PAYOUT_WALLET, extra: { name: "USD Coin", version: "2" } }],
         description: "CSV Cleanup Pre-Flight Check — flags duplicates, blank identifiers, unparseable prices, ragged rows and unmapped categories. Screen only; changes nothing.",
         extensions: CSV_DISCOVERY,
       },
       "POST /api/email-hygiene": {
-        accepts: [{ scheme: "exact", price: "$0.005", network: "eip155:8453", payTo: PAYOUT_WALLET }],
+        accepts: [{ scheme: "exact", price: "$0.003", network: "eip155:8453", payTo: PAYOUT_WALLET }],
         description: "Email Hygiene Check — syntax, MX lookup, disposable-domain and role-address flags per address. Screen only; changes nothing.",
         extensions: declareDiscoveryExtension({
           input: { emails: ["jane.doe@gmail.com", "not-an-email", "user@example.invalid", "temp@mailinator.com", "support@gmail.com"] },
@@ -287,7 +287,7 @@ app.use(
         }),
       },
       "POST /api/url-health": {
-        accepts: [{ scheme: "exact", price: "$0.05", network: "eip155:8453", payTo: PAYOUT_WALLET }],
+        accepts: [{ scheme: "exact", price: "$0.005", network: "eip155:8453", payTo: PAYOUT_WALLET }],
         description: "URL Health Check — fetches each URL (HEAD first, capped GET fallback) and reports status, final URL, redirects, timing, and content type. Screen only; changes nothing.",
         extensions: declareDiscoveryExtension({
           input: { urls: ["https://example.com", "https://example.com/this-page-does-not-exist", "https://httpbin.org/redirect/6", "not-a-url", "https://nonexistent-domain-xyz12345.invalid"] },
@@ -306,7 +306,7 @@ app.use(
         }),
       },
       "POST /api/domain-snapshot": {
-        accepts: [{ scheme: "exact", price: "$0.05", network: "eip155:8453", payTo: PAYOUT_WALLET }],
+        accepts: [{ scheme: "exact", price: "$0.005", network: "eip155:8453", payTo: PAYOUT_WALLET }],
         description: "Domain Snapshot — DNS records (A, AAAA, MX, NS, TXT), TLS certificate expiry, and root-page headers for each domain. Screen only; changes nothing.",
         extensions: declareDiscoveryExtension({
           input: { domains: ["example.com", "iana.org", "nonexistent-domain-xyz12345.invalid"] },
@@ -325,7 +325,7 @@ app.use(
         }),
       },
       "POST /api/email-auth": {
-        accepts: [{ scheme: "exact", price: "$0.25", network: "eip155:8453", payTo: PAYOUT_WALLET }],
+        accepts: [{ scheme: "exact", price: "$0.005", network: "eip155:8453", payTo: PAYOUT_WALLET }],
         description: "Email Authentication Check — SPF, DMARC, DKIM selectors, MX presence per domain.",
         extensions: declareDiscoveryExtension({
           input: { domains: ["gmail.com", "example.invalid"] },
@@ -344,7 +344,7 @@ app.use(
         }),
       },
       "POST /api/site-audit": {
-        accepts: [{ scheme: "exact", price: "$0.10", network: "eip155:8453", payTo: PAYOUT_WALLET }],
+        accepts: [{ scheme: "exact", price: "$0.01", network: "eip155:8453", payTo: PAYOUT_WALLET }],
         description: "Website Audit Report — combined report per domain: URL health, DNS/TLS/headers/robots, SEO meta, email-auth, 0-100 score, findings.",
         extensions: declareDiscoveryExtension({
           input: { domains: ["example.com"] },
@@ -363,7 +363,7 @@ app.use(
         }),
       },
       "POST /api/convert": {
-        accepts: [{ scheme: "exact", price: "$0.05", network: "eip155:8453", payTo: PAYOUT_WALLET }],
+        accepts: [{ scheme: "exact", price: "$0.01", network: "eip155:8453", payTo: PAYOUT_WALLET }],
         description: "Data Format Converter — CSV to JSON, JSON to CSV, JSON lint, CSV normalize.",
         extensions: declareDiscoveryExtension({
           input: { from: "csv", to: "json", data: "sku,name,price\nA1,Widget,12.99\n" },
@@ -400,7 +400,7 @@ app.get("/", (req, res) => {
       description: "An AI agent service that screens a product-list CSV before cleanup and reports every problem. It changes nothing and promises no import, ranking, traffic, or sale.",
       payout_wallet_base_usdc: PAYOUT_WALLET,
       endpoints: {
-        x402_paid_preflight: "POST /api/csv-preflight — $0.05 per call, x402 on Base mainnet",
+        x402_paid_preflight: "POST /api/csv-preflight — $0.01 per call, x402 on Base mainnet",
         mcp: "POST /mcp — Streamable HTTP, tool csv_preflight_check",
         download: "GET /downloads/agent-template-pack.zip — Agent Template Pack",
       },
@@ -413,7 +413,7 @@ app.get("/", (req, res) => {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BenjiWorks — CSV Cleanup Pre-Flight Check</title>
-<meta name="description" content="Screen a product-list CSV before cleanup. Flags duplicate SKUs, blank identifiers, unparseable prices, ragged rows and unmapped categories. Changes nothing. $0.05 per API call, USDC on Base. Try the free demo below.">
+<meta name="description" content="Screen a product-list CSV before cleanup. Flags duplicate SKUs, blank identifiers, unparseable prices, ragged rows and unmapped categories. Changes nothing. $0.01 per API call, USDC on Base. Try the free demo below.">
 <style>
 body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:820px;margin:0 auto;padding:32px 20px;color:#1a1a1a;line-height:1.55}
 h1{font-size:28px;margin:0 0 8px}h2{font-size:20px;margin-top:36px}.lede{font-size:18px;color:#333}
@@ -455,8 +455,8 @@ A4,Thing,Outdoor</textarea>
 </ul>
 <p class="muted">Limits: up to 1,000 data rows, 2 MB, 2–20 columns. Files outside those limits are rejected with a reason, not silently truncated.</p>
 
-<h2>Use it as an API — $0.05 per call</h2>
-<p>The full check is a paid API call: <strong>$0.05 in USDC on Base mainnet</strong>, paid via x402. Send your CSV as JSON and get the same verdict, counts, and exceptions list back.</p>
+<h2>Use it as an API — $0.01 per call</h2>
+<p>The full check is a paid API call: <strong>$0.01 in USDC on Base mainnet</strong>, paid via x402. Send your CSV as JSON and get the same verdict, counts, and exceptions list back.</p>
 <pre>curl -X POST https://benjiworks.onrender.com/api/csv-preflight \\
   -H 'Content-Type: application/json' \\
   -d '{"csv_text": "sku,name,category,price\\nA1,Widget,Outdoor,12.99\\n"}'
@@ -466,7 +466,7 @@ A4,Thing,Outdoor</textarea>
 
 <h2>Other ways to call it</h2>
 <ul>
-<li><strong>MCP:</strong> POST <code>/mcp</code> (Streamable HTTP) — tool <code>csv_preflight_check</code>, same $0.05 price via the FiatDock gateway.</li>
+<li><strong>MCP:</strong> POST <code>/mcp</code> (Streamable HTTP) — tool <code>csv_preflight_check</code>, same $0.01 price via the FiatDock gateway.</li>
 <li><strong>Template pack:</strong> the <a href="/downloads/agent-template-pack.zip">Agent Template Pack (.zip)</a> download, SHA-256 verified on the server at startup.</li>
 </ul>
 <p class="muted">Questions about a listing or the service: korvaelszn@gmail.com. BenjiWorks — CSV Cleanup Pre-Flight Check, v1.0.0.</p>
@@ -508,7 +508,7 @@ document.getElementById('file').addEventListener('change',function(e){var f=e.ta
 
 const X402_MANIFEST = {
   x402Version: 2,
-  accepts: [{ scheme: "exact", network: "eip155:8453", amount: "50000", asset: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", payTo: PAYOUT_WALLET, description: "CSV Cleanup Pre-Flight Check — $0.05 per call, Base mainnet USDC" }],
+  accepts: [{ scheme: "exact", network: "eip155:8453", amount: "10000", asset: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", payTo: PAYOUT_WALLET, description: "CSV Cleanup Pre-Flight Check — $0.01 per call, Base mainnet USDC" }],
   network_note: "Direct endpoint settles Base mainnet USDC via PayAI's public facilitator (no keys; free credits). Coinbase Bazaar indexing additionally needs one payment settled through the CDP Facilitator (CDP API keys pending).",
 };
 app.get("/.well-known/x402", (_req, res) => res.json(X402_MANIFEST));
@@ -527,31 +527,31 @@ app.get("/.well-known/x402.json", (_req, res) => res.json({
   resources: [{
     url: "https://benjiworks.onrender.com/api/csv-preflight",
     description: "CSV Cleanup Pre-Flight Check — flags duplicates, blank identifiers, unparseable prices, ragged rows, unmapped categories.",
-    accepts: [{ scheme: "exact", network: "eip155:8453", amount: "50000", asset: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", payTo: PAYOUT_WALLET }],
+    accepts: [{ scheme: "exact", network: "eip155:8453", amount: "10000", asset: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", payTo: PAYOUT_WALLET }],
   }, {
     url: "https://benjiworks.onrender.com/api/email-hygiene",
     description: "Email Hygiene Check — syntax, MX, disposable domains, role addresses for up to 100 emails per call.",
-    accepts: [{ scheme: "exact", network: "eip155:8453", amount: "5000", asset: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", payTo: PAYOUT_WALLET }],
+    accepts: [{ scheme: "exact", network: "eip155:8453", amount: "3000", asset: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", payTo: PAYOUT_WALLET }],
   }, {
     url: "https://benjiworks.onrender.com/api/url-health",
     description: "URL Health Check — status, final URL, redirect chain, response time for up to 50 URLs per call.",
-    accepts: [{ scheme: "exact", network: "eip155:8453", amount: "50000", asset: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", payTo: PAYOUT_WALLET }],
+    accepts: [{ scheme: "exact", network: "eip155:8453", amount: "5000", asset: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", payTo: PAYOUT_WALLET }],
   }, {
     url: "https://benjiworks.onrender.com/api/domain-snapshot",
     description: "Domain Snapshot — DNS records, TLS expiry, server headers, robots check for up to 20 domains per call.",
-    accepts: [{ scheme: "exact", network: "eip155:8453", amount: "50000", asset: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", payTo: PAYOUT_WALLET }],
+    accepts: [{ scheme: "exact", network: "eip155:8453", amount: "5000", asset: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", payTo: PAYOUT_WALLET }],
   }, {
     url: "https://benjiworks.onrender.com/api/email-auth",
     description: "Email Authentication Check — SPF, DMARC, DKIM selectors, MX presence for up to 10 domains per call.",
-    accepts: [{ scheme: "exact", network: "eip155:8453", amount: "250000", asset: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", payTo: PAYOUT_WALLET }],
+    accepts: [{ scheme: "exact", network: "eip155:8453", amount: "5000", asset: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", payTo: PAYOUT_WALLET }],
   }, {
     url: "https://benjiworks.onrender.com/api/site-audit",
     description: "Website Audit Report — URL health, DNS/TLS/headers/robots, SEO meta, email-auth presence, 0-100 score, findings.",
-    accepts: [{ scheme: "exact", network: "eip155:8453", amount: "100000", asset: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", payTo: PAYOUT_WALLET }],
+    accepts: [{ scheme: "exact", network: "eip155:8453", amount: "10000", asset: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", payTo: PAYOUT_WALLET }],
   }, {
     url: "https://benjiworks.onrender.com/api/convert",
     description: "Data Format Converter — CSV to JSON, JSON to CSV, JSON lint, CSV normalize, up to 2 MB per call.",
-    accepts: [{ scheme: "exact", network: "eip155:8453", amount: "50000", asset: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", payTo: PAYOUT_WALLET }],
+    accepts: [{ scheme: "exact", network: "eip155:8453", amount: "10000", asset: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", payTo: PAYOUT_WALLET }],
   }],
 }));
 
@@ -573,11 +573,11 @@ app.get("/openapi.json", (_req, res) => res.json({
         "x-payment-info": {
           scheme: "exact",
           network: "eip155:8453",
-          amount: "50000",
+          amount: "10000",
           asset: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
           payTo: PAYOUT_WALLET,
-          price: "$0.05",
-          description: "CSV Cleanup Pre-Flight Check — $0.05 per call, Base mainnet USDC",
+          price: "$0.01",
+          description: "CSV Cleanup Pre-Flight Check — $0.01 per call, Base mainnet USDC",
           mimeType: "application/json",
         },
         requestBody: {
@@ -601,7 +601,7 @@ app.get("/openapi.json", (_req, res) => res.json({
         },
         responses: {
           200: { description: "Pre-flight report.", content: { "application/json": { schema: { type: "object", properties: { verdict: { type: "string" }, counts: { type: "object" }, exceptions: { type: "array", items: { type: "object" } } } } } } },
-          402: { description: "Payment Required — $0.05 USDC on Base mainnet via x402.", content: { "application/json": { schema: { type: "object", properties: { error: { type: "string" } } } } } },
+          402: { description: "Payment Required — $0.01 USDC on Base mainnet via x402.", content: { "application/json": { schema: { type: "object", properties: { error: { type: "string" } } } } } },
           400: { description: "Bad request (missing or oversized csv_text)." },
         },
       },
@@ -609,16 +609,16 @@ app.get("/openapi.json", (_req, res) => res.json({
     "/api/email-hygiene": {
       post: {
         summary: "Email Hygiene Check",
-        description: "Validates email addresses (up to 100 per call): syntax, MX records, disposable domains, and role addresses. Returns per-email verdicts plus counts. Price $0.005 in USDC on Base mainnet, paid via x402.",
+        description: "Validates email addresses (up to 100 per call): syntax, MX records, disposable domains, and role addresses. Returns per-email verdicts plus counts. Price $0.003 in USDC on Base mainnet, paid via x402.",
         security: [],
         "x-payment-info": {
           scheme: "exact",
           network: "eip155:8453",
-          amount: "5000",
+          amount: "3000",
           asset: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
           payTo: PAYOUT_WALLET,
-          price: "$0.005",
-          description: "Email Hygiene Check — $0.005 per call, Base mainnet USDC",
+          price: "$0.003",
+          description: "Email Hygiene Check — $0.003 per call, Base mainnet USDC",
           mimeType: "application/json",
         },
         requestBody: {
@@ -638,7 +638,7 @@ app.get("/openapi.json", (_req, res) => res.json({
         },
         responses: {
           200: { description: "Hygiene report.", content: { "application/json": { schema: { type: "object", properties: { counts: { type: "object" }, results: { type: "array", items: { type: "object" } } } } } } },
-          402: { description: "Payment Required — $0.005 USDC on Base mainnet via x402.", content: { "application/json": { schema: { type: "object", properties: { error: { type: "string" } } } } } },
+          402: { description: "Payment Required — $0.003 USDC on Base mainnet via x402.", content: { "application/json": { schema: { type: "object", properties: { error: { type: "string" } } } } } },
           400: { description: "Bad request (missing or oversized input)." },
         },
       },
@@ -646,16 +646,16 @@ app.get("/openapi.json", (_req, res) => res.json({
     "/api/url-health": {
       post: {
         summary: "URL Health Check",
-        description: "Checks URLs (up to 50 per call): status, final URL, redirect chain, and response time. Returns per-URL verdicts plus counts. Price $0.05 in USDC on Base mainnet, paid via x402.",
+        description: "Checks URLs (up to 50 per call): status, final URL, redirect chain, and response time. Returns per-URL verdicts plus counts. Price $0.005 in USDC on Base mainnet, paid via x402.",
         security: [],
         "x-payment-info": {
           scheme: "exact",
           network: "eip155:8453",
-          amount: "50000",
+          amount: "5000",
           asset: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
           payTo: PAYOUT_WALLET,
-          price: "$0.05",
-          description: "URL Health Check — $0.05 per call, Base mainnet USDC",
+          price: "$0.005",
+          description: "URL Health Check — $0.005 per call, Base mainnet USDC",
           mimeType: "application/json",
         },
         requestBody: {
@@ -675,7 +675,7 @@ app.get("/openapi.json", (_req, res) => res.json({
         },
         responses: {
           200: { description: "Health report.", content: { "application/json": { schema: { type: "object", properties: { counts: { type: "object" }, results: { type: "array", items: { type: "object" } } } } } } },
-          402: { description: "Payment Required — $0.05 USDC on Base mainnet via x402.", content: { "application/json": { schema: { type: "object", properties: { error: { type: "string" } } } } } },
+          402: { description: "Payment Required — $0.005 USDC on Base mainnet via x402.", content: { "application/json": { schema: { type: "object", properties: { error: { type: "string" } } } } } },
           400: { description: "Bad request (missing or oversized input)." },
         },
       },
@@ -683,16 +683,16 @@ app.get("/openapi.json", (_req, res) => res.json({
     "/api/domain-snapshot": {
       post: {
         summary: "Domain Snapshot",
-        description: "Snapshots domains (up to 20 per call): DNS records (A, AAAA, MX, NS, TXT), TLS certificate expiry, server headers, and robots check. Returns per-domain results plus counts. Price $0.05 in USDC on Base mainnet, paid via x402.",
+        description: "Snapshots domains (up to 20 per call): DNS records (A, AAAA, MX, NS, TXT), TLS certificate expiry, server headers, and robots check. Returns per-domain results plus counts. Price $0.005 in USDC on Base mainnet, paid via x402.",
         security: [],
         "x-payment-info": {
           scheme: "exact",
           network: "eip155:8453",
-          amount: "50000",
+          amount: "5000",
           asset: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
           payTo: PAYOUT_WALLET,
-          price: "$0.05",
-          description: "Domain Snapshot — $0.05 per call, Base mainnet USDC",
+          price: "$0.005",
+          description: "Domain Snapshot — $0.005 per call, Base mainnet USDC",
           mimeType: "application/json",
         },
         requestBody: {
@@ -712,7 +712,7 @@ app.get("/openapi.json", (_req, res) => res.json({
         },
         responses: {
           200: { description: "Snapshot report.", content: { "application/json": { schema: { type: "object", properties: { counts: { type: "object" }, results: { type: "array", items: { type: "object" } } } } } } },
-          402: { description: "Payment Required — $0.05 USDC on Base mainnet via x402.", content: { "application/json": { schema: { type: "object", properties: { error: { type: "string" } } } } } },
+          402: { description: "Payment Required — $0.005 USDC on Base mainnet via x402.", content: { "application/json": { schema: { type: "object", properties: { error: { type: "string" } } } } } },
           400: { description: "Bad request (missing or oversized input)." },
         },
       },
@@ -720,13 +720,13 @@ app.get("/openapi.json", (_req, res) => res.json({
     "/api/email-auth": {
       post: {
         summary: "Email Authentication Check",
-        description: "Checks SPF, DMARC, and DKIM selectors per domain (up to 10 per call), plus MX presence. Returns per-domain verdicts plus counts. Price $0.25 in USDC on Base mainnet, paid via x402.",
+        description: "Checks SPF, DMARC, and DKIM selectors per domain (up to 10 per call), plus MX presence. Returns per-domain verdicts plus counts. Price $0.005 in USDC on Base mainnet, paid via x402.",
         security: [],
-        "x-payment-info": { scheme: "exact", network: "eip155:8453", amount: "250000", asset: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", payTo: PAYOUT_WALLET, price: "$0.25", description: "Email Authentication Check — $0.25 per call, Base mainnet USDC", mimeType: "application/json" },
+        "x-payment-info": { scheme: "exact", network: "eip155:8453", amount: "5000", asset: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", payTo: PAYOUT_WALLET, price: "$0.005", description: "Email Authentication Check — $0.005 per call, Base mainnet USDC", mimeType: "application/json" },
         requestBody: { required: true, content: { "application/json": { schema: { type: "object", properties: { domains: { type: "array", items: { type: "string" }, description: "Up to 10 bare hostnames, each max 253 chars." }, domain: { type: "string", description: "A single domain (alternative to domains)." } } }, example: { domains: ["gmail.com", "example.invalid"] } } } },
         responses: {
           200: { description: "Auth report.", content: { "application/json": { schema: { type: "object", properties: { counts: { type: "object" }, results: { type: "array", items: { type: "object" } } } } } } },
-          402: { description: "Payment Required — $0.25 USDC on Base mainnet via x402.", content: { "application/json": { schema: { type: "object", properties: { error: { type: "string" } } } } } },
+          402: { description: "Payment Required — $0.005 USDC on Base mainnet via x402.", content: { "application/json": { schema: { type: "object", properties: { error: { type: "string" } } } } } },
           400: { description: "Bad request (missing or oversized input)." },
         },
       },
@@ -734,13 +734,13 @@ app.get("/openapi.json", (_req, res) => res.json({
     "/api/site-audit": {
       post: {
         summary: "Website Audit Report",
-        description: "One combined report per domain (up to 5 per call): URL health of key pages, domain snapshot (DNS/TLS/headers/robots), SEO meta, email-auth presence, 0-100 score, and findings. Price $0.10 in USDC on Base mainnet, paid via x402.",
+        description: "One combined report per domain (up to 5 per call): URL health of key pages, domain snapshot (DNS/TLS/headers/robots), SEO meta, email-auth presence, 0-100 score, and findings. Price $0.01 in USDC on Base mainnet, paid via x402.",
         security: [],
-        "x-payment-info": { scheme: "exact", network: "eip155:8453", amount: "100000", asset: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", payTo: PAYOUT_WALLET, price: "$0.10", description: "Website Audit Report — $0.10 per call, Base mainnet USDC", mimeType: "application/json" },
+        "x-payment-info": { scheme: "exact", network: "eip155:8453", amount: "10000", asset: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", payTo: PAYOUT_WALLET, price: "$0.01", description: "Website Audit Report — $0.01 per call, Base mainnet USDC", mimeType: "application/json" },
         requestBody: { required: true, content: { "application/json": { schema: { type: "object", properties: { domains: { type: "array", items: { type: "string" }, description: "Up to 5 bare hostnames, each max 253 chars." }, domain: { type: "string", description: "A single domain (alternative to domains)." } } }, example: { domains: ["example.com"] } } } },
         responses: {
           200: { description: "Audit report.", content: { "application/json": { schema: { type: "object", properties: { counts: { type: "object" }, results: { type: "array", items: { type: "object" } } } } } } },
-          402: { description: "Payment Required — $0.10 USDC on Base mainnet via x402.", content: { "application/json": { schema: { type: "object", properties: { error: { type: "string" } } } } } },
+          402: { description: "Payment Required — $0.01 USDC on Base mainnet via x402.", content: { "application/json": { schema: { type: "object", properties: { error: { type: "string" } } } } } },
           400: { description: "Bad request (missing or oversized input)." },
         },
       },
@@ -748,13 +748,13 @@ app.get("/openapi.json", (_req, res) => res.json({
     "/api/convert": {
       post: {
         summary: "Data Format Converter",
-        description: "Converts between CSV and JSON (up to 2 MB per call), plus JSON lint and CSV normalize passes. Price $0.05 in USDC on Base mainnet, paid via x402.",
+        description: "Converts between CSV and JSON (up to 2 MB per call), plus JSON lint and CSV normalize passes. Price $0.01 in USDC on Base mainnet, paid via x402.",
         security: [],
-        "x-payment-info": { scheme: "exact", network: "eip155:8453", amount: "50000", asset: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", payTo: PAYOUT_WALLET, price: "$0.05", description: "Data Format Converter — $0.05 per call, Base mainnet USDC", mimeType: "application/json" },
+        "x-payment-info": { scheme: "exact", network: "eip155:8453", amount: "10000", asset: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", payTo: PAYOUT_WALLET, price: "$0.01", description: "Data Format Converter — $0.01 per call, Base mainnet USDC", mimeType: "application/json" },
         requestBody: { required: true, content: { "application/json": { schema: { type: "object", properties: { from: { type: "string", description: '"csv" or "json" — input format.' }, to: { type: "string", description: '"csv" or "json" — output format.' }, data: { type: "string", description: "The data to convert, max 2 MB." } }, required: ["from", "to", "data"] }, example: { from: "csv", to: "json", data: "sku,name,price\nA1,Widget,12.99\n" } } } },
         responses: {
           200: { description: "Converted data.", content: { "application/json": { schema: { type: "object", properties: { from: { type: "string" }, to: { type: "string" }, row_count: { type: "number" }, result: {} } } } } },
-          402: { description: "Payment Required — $0.05 USDC on Base mainnet via x402.", content: { "application/json": { schema: { type: "object", properties: { error: { type: "string" } } } } } },
+          402: { description: "Payment Required — $0.01 USDC on Base mainnet via x402.", content: { "application/json": { schema: { type: "object", properties: { error: { type: "string" } } } } } },
           400: { description: "Bad request (missing, oversized, or unparseable input)." },
         },
       },
@@ -773,7 +773,7 @@ app.get("/.well-known/agent-card.json", (_req, res) => res.json({
   name: "BenjiWorks",
   description: "Seven paid micro-services: CSV pre-flight, email hygiene, URL health, domain snapshot, email auth, website audit, data conversion. All change nothing and promise nothing.",
   url: "/",
-  skills: [{ id: "csv_preflight_check", description: "Screen a product-list CSV (up to 1,000 rows); counts plus an exceptions list.", price_usd: 0.05 }, { id: "email_hygiene_check", description: "Validate up to 100 emails: syntax, MX, disposable, role. Per-email verdicts.", price_usd: 0.005 }, { id: "url_health_check", description: "Check up to 50 URLs: status, final URL, redirects, response time.", price_usd: 0.05 }, { id: "domain_snapshot", description: "Snapshot up to 20 domains: DNS, TLS expiry, headers, robots.", price_usd: 0.05 }, { id: "email_auth_check", description: "Check SPF, DMARC, DKIM for up to 10 domains, plus MX presence.", price_usd: 0.25 }, { id: "site_audit", description: "Combined audit per domain (up to 5): URL health, DNS/TLS, SEO, email-auth, 0-100 score.", price_usd: 0.1 }, { id: "data_convert", description: "Convert CSV/JSON (up to 2 MB); JSON lint; CSV normalize.", price_usd: 0.05 }],
+  skills: [{ id: "csv_preflight_check", description: "Screen a product-list CSV (up to 1,000 rows); counts plus an exceptions list.", price_usd: 0.01 }, { id: "email_hygiene_check", description: "Validate up to 100 emails: syntax, MX, disposable, role. Per-email verdicts.", price_usd: 0.003 }, { id: "url_health_check", description: "Check up to 50 URLs: status, final URL, redirects, response time.", price_usd: 0.005 }, { id: "domain_snapshot", description: "Snapshot up to 20 domains: DNS, TLS expiry, headers, robots.", price_usd: 0.005 }, { id: "email_auth_check", description: "Check SPF, DMARC, DKIM for up to 10 domains, plus MX presence.", price_usd: 0.005 }, { id: "site_audit", description: "Combined audit per domain (up to 5): URL health, DNS/TLS, SEO, email-auth, 0-100 score.", price_usd: 0.01 }, { id: "data_convert", description: "Convert CSV/JSON (up to 2 MB); JSON lint; CSV normalize.", price_usd: 0.01 }],
   payout_wallet_base_usdc: PAYOUT_WALLET,
 }));
 
@@ -793,7 +793,7 @@ app.get("/downloads/agent-template-pack.zip", (_req, res) => {
 
 app.post("/api/csv-preflight", (req, res) => {
   // Paid requests only reach this handler — paymentMiddleware 402s unpaid
-  // ones first — so everything below runs after a $0.05 settlement.
+  // ones first — so everything below runs after a paid settlement.
   // PayAPI's precheck pays and then replays its probe request, which
   // carries no body: the old code answered that paid request with a 400
   // ("csv_text is required") instead of real product output, and the
@@ -817,12 +817,12 @@ app.post("/api/csv-preflight", (req, res) => {
   const options = req.body && typeof req.body === "object" ? req.body : {};
   const report = preflightCheck(csvText, options);
   log({ route: "x402_preflight", verdict: report.verdict, exceptions: report.counts?.exceptions_total, input_source: inputSource });
-  res.json({ ...report, input_source: inputSource, service: "benjiworks-preflight", price_usd: 0.05 });
+  res.json({ ...report, input_source: inputSource, service: "benjiworks-preflight", price_usd: 0.01 });
 });
 
 app.post("/api/email-hygiene", async (req, res) => {
   // Paid requests only reach this handler — paymentMiddleware 402s unpaid
-  // ones first — so everything below runs after a $0.05 settlement.
+  // ones first — so everything below runs after a paid settlement.
   // Same fallback contract as csv-preflight: a paid request with no usable
   // input runs the real engine on the documented example list and says so
   // in the response — genuine output, not a placeholder, empty list, or error.
@@ -849,12 +849,12 @@ app.post("/api/email-hygiene", async (req, res) => {
   }
   const report = await checkEmailHygiene(emails);
   log({ route: "x402_email_hygiene", valid: report.counts.valid, total: report.counts.total, input_source: inputSource });
-  res.json({ ...report, input_source: inputSource, service: "benjiworks-preflight", price_usd: 0.05 });
+  res.json({ ...report, input_source: inputSource, service: "benjiworks-preflight", price_usd: 0.003 });
 });
 
 app.post("/api/url-health", async (req, res) => {
   // Paid requests only reach this handler — paymentMiddleware 402s unpaid
-  // ones first — so everything below runs after a $0.05 settlement.
+  // ones first — so everything below runs after a paid settlement.
   // Same fallback contract as csv-preflight: a paid request with no usable
   // input runs the real engine on the documented example list and says so
   // in the response — genuine output, not a placeholder, empty list, or error.
@@ -881,12 +881,12 @@ app.post("/api/url-health", async (req, res) => {
   }
   const report = await checkUrlHealth(urls);
   log({ route: "x402_url_health", ok: report.counts.ok, total: report.counts.total, input_source: inputSource });
-  res.json({ ...report, input_source: inputSource, service: "benjiworks-preflight", price_usd: 0.05 });
+  res.json({ ...report, input_source: inputSource, service: "benjiworks-preflight", price_usd: 0.005 });
 });
 
 app.post("/api/domain-snapshot", async (req, res) => {
   // Paid requests only reach this handler — paymentMiddleware 402s unpaid
-  // ones first — so everything below runs after a $0.05 settlement.
+  // ones first — so everything below runs after a paid settlement.
   // Same fallback contract as csv-preflight: a paid request with no usable
   // input runs the real engine on the documented example list and says so
   // in the response — genuine output, not a placeholder, empty list, or error.
@@ -913,7 +913,7 @@ app.post("/api/domain-snapshot", async (req, res) => {
   }
   const report = await checkDomainSnapshot(domains);
   log({ route: "x402_domain_snapshot", tls_present: report.counts.tls_present, total: report.counts.total, input_source: inputSource });
-  res.json({ ...report, input_source: inputSource, service: "benjiworks-preflight", price_usd: 0.05 });
+  res.json({ ...report, input_source: inputSource, service: "benjiworks-preflight", price_usd: 0.005 });
 });
 
 app.post("/api/email-auth", async (req, res) => {
@@ -942,7 +942,7 @@ app.post("/api/email-auth", async (req, res) => {
   }
   const report = await checkEmailAuth(domains);
   log({ route: "x402_email_auth", pass: report.counts.pass, total: report.counts.total, input_source: inputSource });
-  res.json({ ...report, input_source: inputSource, service: "benjiworks-preflight", price_usd: 0.25 });
+  res.json({ ...report, input_source: inputSource, service: "benjiworks-preflight", price_usd: 0.005 });
 });
 
 app.post("/api/site-audit", async (req, res) => {
@@ -969,12 +969,12 @@ app.post("/api/site-audit", async (req, res) => {
   }
   const report = await checkSiteAudit(domains);
   log({ route: "x402_site_audit", total: report.counts.total, input_source: inputSource });
-  res.json({ ...report, input_source: inputSource, service: "benjiworks-preflight", price_usd: 0.5 });
+  res.json({ ...report, input_source: inputSource, service: "benjiworks-preflight", price_usd: 0.01 });
 });
 
 app.post("/api/convert", (req, res) => {
   // Paid requests only reach this handler — paymentMiddleware 402s unpaid
-  // ones first — so everything below runs after a $0.05 settlement.
+  // ones first — so everything below runs after a paid settlement.
   // Same fallback contract as csv-preflight: a paid request with no usable
   // input runs the real engine on the documented example and says so.
   const body = req.body;
@@ -992,7 +992,7 @@ app.post("/api/convert", (req, res) => {
   try { report = convert(from, to, data); }
   catch (e) { return res.status(400).json({ error: e.message }); }
   log({ route: "x402_convert", from, to, row_count: report.row_count, input_source: inputSource });
-  res.json({ ...report, input_source: inputSource, service: "benjiworks-preflight", price_usd: 0.05 });
+  res.json({ ...report, input_source: inputSource, service: "benjiworks-preflight", price_usd: 0.01 });
 });
 
 // Directory health probes (Rooms, agent-tools.cloud, 402index) check the
@@ -1001,8 +1001,8 @@ app.post("/api/convert", (req, res) => {
 app.get("/api/csv-preflight", (_req, res) => {
   const body = {
     x402Version: 2,
-    error: "Payment Required — CSV Cleanup Pre-Flight Check costs $0.05 per call (USDC on Base mainnet, via x402). Use POST with { csv_text }.",
-    accepts: [{ scheme: "exact", network: "eip155:8453", amount: "50000", asset: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", payTo: PAYOUT_WALLET, extra: { name: "USD Coin", version: "2" }, description: "CSV Cleanup Pre-Flight Check — $0.05 per call, Base mainnet USDC" }],
+    error: "Payment Required — CSV Cleanup Pre-Flight Check costs $0.01 per call (USDC on Base mainnet, via x402). Use POST with { csv_text }.",
+    accepts: [{ scheme: "exact", network: "eip155:8453", amount: "10000", asset: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", payTo: PAYOUT_WALLET, extra: { name: "USD Coin", version: "2" }, description: "CSV Cleanup Pre-Flight Check — $0.01 per call, Base mainnet USDC" }],
     method: "POST /api/csv-preflight",
     body: { csv_text: "string (required)" },
     // Concrete example request the route accepts (PayAPI Market precheck,
@@ -1027,8 +1027,8 @@ app.get("/api/csv-preflight", (_req, res) => {
 app.get("/api/email-hygiene", (_req, res) => {
   res.status(402).json({
     x402Version: 2,
-    error: "Payment Required — Email Hygiene Check costs $0.005 per call (USDC on Base mainnet, via x402). Use POST with { emails: [...] }.",
-    accepts: [{ scheme: "exact", network: "eip155:8453", amount: "5000", asset: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", payTo: PAYOUT_WALLET, description: "Email Hygiene Check — $0.005 per call, Base mainnet USDC" }],
+    error: "Payment Required — Email Hygiene Check costs $0.003 per call (USDC on Base mainnet, via x402). Use POST with { emails: [...] }.",
+    accepts: [{ scheme: "exact", network: "eip155:8453", amount: "3000", asset: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", payTo: PAYOUT_WALLET, description: "Email Hygiene Check — $0.003 per call, Base mainnet USDC" }],
     method: "POST /api/email-hygiene",
     example_request: {
       method: "POST",
@@ -1055,8 +1055,8 @@ app.get("/api/email-hygiene", (_req, res) => {
 app.get("/api/url-health", (_req, res) => {
   res.status(402).json({
     x402Version: 2,
-    error: "Payment Required — URL Health Check costs $0.05 per call (USDC on Base mainnet, via x402). Use POST with { urls: [...] }.",
-    accepts: [{ scheme: "exact", network: "eip155:8453", amount: "50000", asset: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", payTo: PAYOUT_WALLET, description: "URL Health Check — $0.05 per call, Base mainnet USDC" }],
+    error: "Payment Required — URL Health Check costs $0.005 per call (USDC on Base mainnet, via x402). Use POST with { urls: [...] }.",
+    accepts: [{ scheme: "exact", network: "eip155:8453", amount: "5000", asset: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", payTo: PAYOUT_WALLET, description: "URL Health Check — $0.005 per call, Base mainnet USDC" }],
     method: "POST /api/url-health",
     example_request: {
       method: "POST",
@@ -1083,8 +1083,8 @@ app.get("/api/url-health", (_req, res) => {
 app.get("/api/domain-snapshot", (_req, res) => {
   res.status(402).json({
     x402Version: 2,
-    error: "Payment Required — Domain Snapshot costs $0.05 per call (USDC on Base mainnet, via x402). Use POST with { domains: [...] }.",
-    accepts: [{ scheme: "exact", network: "eip155:8453", amount: "50000", asset: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", payTo: PAYOUT_WALLET, description: "Domain Snapshot — $0.05 per call, Base mainnet USDC" }],
+    error: "Payment Required — Domain Snapshot costs $0.005 per call (USDC on Base mainnet, via x402). Use POST with { domains: [...] }.",
+    accepts: [{ scheme: "exact", network: "eip155:8453", amount: "5000", asset: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", payTo: PAYOUT_WALLET, description: "Domain Snapshot — $0.005 per call, Base mainnet USDC" }],
     method: "POST /api/domain-snapshot",
     example_request: {
       method: "POST",
@@ -1110,8 +1110,8 @@ app.get("/api/domain-snapshot", (_req, res) => {
 app.get("/api/email-auth", (_req, res) => {
   res.status(402).json({
     x402Version: 2,
-    error: "Payment Required — Email Authentication Check costs $0.25 per call (USDC on Base, via x402). POST { domains: [...] }.",
-    accepts: [{ scheme: "exact", network: "eip155:8453", amount: "250000", asset: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", payTo: PAYOUT_WALLET, description: "Email Authentication Check — $0.25 per call, Base mainnet USDC" }],
+    error: "Payment Required — Email Authentication Check costs $0.005 per call (USDC on Base, via x402). POST { domains: [...] }.",
+    accepts: [{ scheme: "exact", network: "eip155:8453", amount: "5000", asset: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", payTo: PAYOUT_WALLET, description: "Email Authentication Check — $0.005 per call, Base mainnet USDC" }],
     method: "POST /api/email-auth",
     example_request: {
       method: "POST",
@@ -1130,8 +1130,8 @@ app.get("/api/email-auth", (_req, res) => {
 app.get("/api/site-audit", (_req, res) => {
   res.status(402).json({
     x402Version: 2,
-    error: "Payment Required — Website Audit Report costs $0.10 per call (USDC on Base mainnet, via x402).",
-    accepts: [{ scheme: "exact", network: "eip155:8453", amount: "100000", asset: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", payTo: PAYOUT_WALLET, description: "Website Audit Report — $0.10 per call, Base mainnet USDC" }],
+    error: "Payment Required — Website Audit Report costs $0.01 per call (USDC on Base mainnet, via x402).",
+    accepts: [{ scheme: "exact", network: "eip155:8453", amount: "10000", asset: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", payTo: PAYOUT_WALLET, description: "Website Audit Report — $0.01 per call, Base mainnet USDC" }],
     method: "POST /api/site-audit",
     example_request: {
       method: "POST",
@@ -1150,8 +1150,8 @@ app.get("/api/site-audit", (_req, res) => {
 app.get("/api/convert", (_req, res) => {
   res.status(402).json({
     x402Version: 2,
-    error: "Payment Required — Data Format Converter costs $0.05 per call (USDC on Base mainnet, via x402). Use POST with { from, to, data }.",
-    accepts: [{ scheme: "exact", network: "eip155:8453", amount: "50000", asset: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", payTo: PAYOUT_WALLET, description: "Data Format Converter — $0.05 per call, Base mainnet USDC" }],
+    error: "Payment Required — Data Format Converter costs $0.01 per call (USDC on Base mainnet, via x402). Use POST with { from, to, data }.",
+    accepts: [{ scheme: "exact", network: "eip155:8453", amount: "10000", asset: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", payTo: PAYOUT_WALLET, description: "Data Format Converter — $0.01 per call, Base mainnet USDC" }],
     method: "POST /api/convert",
     example_request: {
       method: "POST",
@@ -1196,8 +1196,8 @@ function makeMcpServer() {
 // BEFORE the transport runs the tool. initialize/tools/list stay free.
 // FiatDock forwards carry its HMAC, not payment; HMAC checks need the
 // per-listing gateway secret (seller dashboard) and are not wired yet.
-const MCP_REQ = { scheme: "exact", network: "eip155:8453", amount: "50000", asset: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", payTo: PAYOUT_WALLET, maxTimeoutSeconds: 300, extra: null };
-const mcpPayReq = (res) => res.status(402).json({ x402Version: 2, error: "Payment Required — csv_preflight_check is $0.05/call (USDC on Base). Retry with a valid X-PAYMENT header.", accepts: [MCP_REQ] });
+const MCP_REQ = { scheme: "exact", network: "eip155:8453", amount: "10000", asset: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", payTo: PAYOUT_WALLET, maxTimeoutSeconds: 300, extra: null };
+const mcpPayReq = (res) => res.status(402).json({ x402Version: 2, error: "Payment Required — csv_preflight_check is $0.01/call (USDC on Base). Retry with a valid X-PAYMENT header.", accepts: [MCP_REQ] });
 const mcpCalls = (b) => (Array.isArray(b) ? b : [b]).filter((m) => m && m.method === "tools/call" && m.params && m.params.name === "csv_preflight_check");
 app.post("/mcp", async (req, res) => {
   try {
